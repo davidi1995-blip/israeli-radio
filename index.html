@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>רדיו ישראלי</title>
+<meta name="description" content="האזנה לתחנות רדיו ישראליות בשידור חי">
+<meta name="theme-color" content="#0f1b3d">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icons/radio-192.png">
+<link rel="apple-touch-icon" href="icons/radio-apple.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#0f1b3d; --bg2:#16244f; --card:#1d2d5e; --text:#fff; --muted:#aab6d9;
+  --accent:#ffcc33; --live:#ff4d6d;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; background:var(--bg); color:var(--text);
+  font-family:'Rubik','Assistant',system-ui,sans-serif}
+body{min-height:100vh; padding-bottom:calc(150px + var(--safe-b))}
+header{padding:18px 18px 8px; display:flex; align-items:center; gap:12px}
+.logo{width:44px; height:44px; border-radius:12px; background:var(--accent);
+  display:grid; place-items:center; flex:none}
+.logo svg{width:28px; height:28px}
+h1{font-size:24px; margin:0; font-weight:700}
+.sub{color:var(--muted); font-size:14px; margin:2px 0 0}
+.section{font-size:15px; color:var(--muted); margin:16px 18px 8px; font-weight:600}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding:0 14px}
+@media (min-width:640px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:960px){ .grid{grid-template-columns:repeat(4,1fr); max-width:1100px; margin:0 auto} }
+.st{position:relative; border:0; border-radius:20px; min-height:122px; padding:14px;
+  text-align:right; color:#fff; font:inherit; cursor:pointer; overflow:hidden;
+  background:var(--c1); display:flex; flex-direction:column; justify-content:space-between;
+  box-shadow:0 4px 14px rgba(0,0,0,.25); transition:transform .12s}
+.st:active{transform:scale(.97)}
+.st .tx{padding-left:36px}
+.st .nm{font-size:22px; font-weight:700; line-height:1.15}
+.st .ds{font-size:13px; opacity:.9; margin-top:4px}
+.st .big{position:absolute; left:10px; bottom:-14px; font-size:58px; font-weight:800;
+  opacity:.18; letter-spacing:-2px; direction:ltr}
+.st .fav{position:absolute; top:6px; left:6px; width:40px; height:40px; border-radius:50%;
+  border:0; background:rgba(0,0,0,.18); color:#fff; font-size:20px; line-height:40px; padding:0; cursor:pointer}
+.st .fav.on{color:var(--accent)}
+.st.cur{outline:4px solid var(--accent); outline-offset:-4px}
+.st .eq{display:none; position:absolute; top:14px; left:54px; gap:3px; align-items:flex-end; height:20px}
+.st.cur.playing .eq{display:flex}
+.eq i{width:4px; background:#fff; border-radius:2px; animation:eq 0.9s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:-.3s} .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:5px}50%{height:20px}}
+#player{position:fixed; inset:auto 0 0 0; background:var(--bg2);
+  border-top:1px solid rgba(255,255,255,.08); padding:12px 16px calc(14px + var(--safe-b));
+  display:flex; align-items:center; gap:14px; box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+#pp{width:72px; height:72px; border-radius:50%; border:0; background:var(--accent); color:#0f1b3d;
+  display:grid; place-items:center; flex:none; cursor:pointer}
+#pp svg{width:34px; height:34px}
+#pp:disabled{opacity:.4}
+#now{flex:1; min-width:0}
+#nowName{font-size:21px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#nowState{font-size:14px; color:var(--muted); margin-top:3px; display:flex; align-items:center; gap:6px}
+#nowState .dot{width:9px; height:9px; border-radius:50%; background:var(--muted)}
+#nowState.live .dot{background:var(--live); animation:blink 1.4s infinite}
+#nowState.err{color:#ffb3c0}
+@keyframes blink{50%{opacity:.25}}
+.side{display:flex; flex-direction:column; gap:6px}
+.sbtn{width:46px; height:46px; border-radius:50%; border:0; background:rgba(255,255,255,.1);
+  color:#fff; font-size:20px; cursor:pointer; display:grid; place-items:center}
+.sbtn svg{width:22px; height:22px}
+#sleepBtn.on{background:var(--accent); color:#0f1b3d}
+#sleepMenu{position:fixed; bottom:calc(110px + var(--safe-b)); left:12px; background:#fff; color:#0f1b3d;
+  border-radius:16px; padding:8px; display:none; flex-direction:column; min-width:170px;
+  box-shadow:0 8px 30px rgba(0,0,0,.4); z-index:5}
+#sleepMenu.open{display:flex}
+#sleepMenu b{padding:8px 10px 4px; font-size:14px}
+#sleepMenu button{border:0; background:none; text-align:right; font:inherit; font-size:17px; padding:11px 10px; border-radius:10px; cursor:pointer}
+#sleepMenu button:active{background:#eef}
+footer{text-align:center; color:var(--muted); font-size:12px; margin:26px 14px 0}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#0f1b3d"><path d="M4 9h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm4 2.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM14 12v1.6h5V12zm0 3v1.6h5V15zM6.2 8.1 16.6 3.6l.6 1.4L8.9 8.6z"/></svg></div>
+  <div><h1>רדיו ישראלי</h1><p class="sub">לוחצים על תחנה ומאזינים</p></div>
+</header>
+
+<div id="favWrap" hidden>
+  <div class="section">המועדפים שלי</div>
+  <div class="grid" id="favGrid"></div>
+</div>
+<div class="section">כל התחנות</div>
+<div class="grid" id="grid"></div>
+
+<footer>השידורים שייכים לתחנות עצמן. האפליקציה רק מנגנת את השידור החי הפומבי שלהן.<br><a href="about.html">אודות</a></footer>
+
+<div id="sleepMenu" role="menu">
+  <b>כיבוי אוטומטי</b>
+  <button data-min="15">בעוד 15 דקות</button>
+  <button data-min="30">בעוד 30 דקות</button>
+  <button data-min="60">בעוד שעה</button>
+  <button data-min="0">בלי כיבוי</button>
+</div>
+
+<div id="player">
+  <button id="pp" aria-label="נגן" disabled></button>
+  <div id="now">
+    <div id="nowName">בחרו תחנה</div>
+    <div id="nowState"><span class="dot"></span><span id="nowTxt">לא מנגן</span></div>
+  </div>
+  <div class="side">
+    <button class="sbtn" id="sleepBtn" aria-label="כיבוי אוטומטי"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.3 2a10 10 0 1 0 9.7 12.4A7.8 7.8 0 0 1 12.3 2z"/></svg></button>
+  </div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+<script src="app.js?v=1"></script>
+</body>
+</html>
