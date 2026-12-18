@@ -1,6 +1,6 @@
 // רדיו ישראלי: שומר את קבצי האפליקציה כדי שתיפתח מהר. השידורים עצמם לא נשמרים.
-const CACHE = 'radio-v1';
-const CORE = ['./', 'index.html', 'app.js?v=1', 'manifest.webmanifest?v=1', 'fonts/fonts.css',
+const CACHE = 'radio-v2';
+const CORE = ['./', 'index.html', 'app.js?v=2', 'manifest.webmanifest?v=1', 'fonts/fonts.css',
   'icons/radio-192.png', 'icons/radio-512.png', 'lib/shaka-player.compiled.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache:'no-cache'})))).catch(() => {}));

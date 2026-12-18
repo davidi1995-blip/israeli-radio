@@ -1,5 +1,6 @@
 'use strict';
 // רדיו ישראלי: נגן שידורים חיים. כל הכתובות נלקחו מהנגנים באתרים הרשמיים של התחנות.
+const SG = 'https://gb25.streamgates.net/radios-audio/'; // ערוצים דיגיטליים של רדיוס 100FM
 const KAN = 'https://kancdn.medonecdn.net/livedash/oil/kancdn-live/live/radio/';
 const STATIONS = [
   {id:'kan88',   name:'כאן 88',          big:'88',  desc:'רוק, אלטרנטיבי וג׳אז', c1:'linear-gradient(135deg,#7b2ff7,#c13584)', type:'dash', urls:[KAN+'kan_88/live.livx']},
@@ -11,10 +12,12 @@ const STATIONS = [
   {id:'fm103',   name:'103FM',           big:'103', desc:'אקטואליה ושיחות',      c1:'linear-gradient(135deg,#c31432,#7a1f3d)', type:'ice',  urls:['https://cdn.cybercdn.live/103FM/Live/icecast.audio']},
   {id:'fm102',   name:'רדיו תל אביב 102', big:'102', desc:'מוזיקה ושיחות',       c1:'linear-gradient(135deg,#0072ff,#00a3c4)', type:'ice',  urls:['https://102.livecdn.biz/102fm_aac']},
   {id:'fm100',   name:'רדיוס 100FM',     big:'100', desc:'להיטים',               c1:'linear-gradient(135deg,#d4145a,#fbb03b)', type:'ice',  urls:['https://cdn.cybercdn.live/Radios_100FM/Audio/icecast.audio']},
-  {id:'tarbut',  name:'כאן תרבות',       big:'ת',   desc:'תרבות ומוזיקה',        c1:'linear-gradient(135deg,#614385,#516395)', type:'dash', urls:[KAN+'kan_tarbut/live.livx']},
-  {id:'musica',  name:'כאן קול המוזיקה', big:'♪',   desc:'מוזיקה קלאסית',        c1:'linear-gradient(135deg,#283c86,#45a247)', type:'dash', urls:[KAN+'kan_kol_hamuzika/live.livx']},
-  {id:'moreshet',name:'כאן מורשת',       big:'מ',   desc:'מורשת ויהדות',         c1:'linear-gradient(135deg,#8e6d1f,#c79a2e)', type:'dash', urls:[KAN+'kan_moreshet/live.livx']},
-  {id:'reka',    name:'כאן רק״ע',        big:'רק',  desc:'שידורים בשפות שונות',  c1:'linear-gradient(135deg,#355c7d,#6c5b7b)', type:'dash', urls:[KAN+'kan_reka/live.livx']},
+  {id:'hits',    name:'100% להיטים',     big:'HIT', desc:'פופ ולהיטים',          c1:'linear-gradient(135deg,#f953c6,#b91d73)', type:'ice',  urls:[SG+'100Hits/icecast.audio']},
+  {id:'top40',   name:'100% Top 40',     big:'40',  desc:'מצעד הלהיטים העולמי',  c1:'linear-gradient(135deg,#ee0979,#ff6a00)', type:'ice',  urls:[SG+'100Top40/icecast.audio']},
+  {id:'israeli', name:'100% ישראלי',     big:'IL',  desc:'פופ ישראלי',           c1:'linear-gradient(135deg,#1488cc,#2b32b2)', type:'ice',  urls:[SG+'100Israeli/icecast.audio']},
+  {id:'mizrachit',name:'100% מזרחית',    big:'מז',  desc:'מוזיקה מזרחית',        c1:'linear-gradient(135deg,#f7971e,#c0392b)', type:'ice',  urls:[SG+'100Mizrachit/icecast.audio']},
+  {id:'hafla',   name:'100% חפלה',       big:'חפ',  desc:'מזרחית לשמחות',        c1:'linear-gradient(135deg,#e44d26,#f16529)', type:'ice',  urls:[SG+'91fm_digital_Hafla/icecast.audio']},
+  {id:'medhot',  name:'ים תיכוני לוהט',  big:'ים',  desc:'ים תיכוני ומזרחי',     c1:'linear-gradient(135deg,#00b4db,#0083b0)', type:'ice',  urls:[SG+'91Hot/icecast.audio']},
 ];
 
 const $ = s => document.querySelector(s);
